@@ -224,8 +224,117 @@ footer,.footer{border-color:#78baff28!important}
 @media(prefers-reduced-motion:reduce){.hero-ring{animation:none!important}.reveal{transition:none!important}}
 </style>
 
+
+<style id="ultra-motion">
+:root{--scroll-progress:0%;--spot-x:50%;--spot-y:50%}
+html{scroll-behavior:smooth}
+body{background-color:#020513}
+body:before{animation:nebulaDrift 18s ease-in-out infinite alternate}
+body:after{animation:gridBreath 9s ease-in-out infinite}
+#ultra-progress{position:fixed;z-index:1000;top:0;left:0;height:3px;width:var(--scroll-progress);background:linear-gradient(90deg,#50eaff,#527cff,#f05cdd);box-shadow:0 0 18px #56dfff,0 0 35px #9a69ff;transition:width .08s linear}
+#ultra-flare{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(500px circle at var(--spot-x) var(--spot-y),rgba(70,155,255,.105),transparent 65%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 15%,rgba(93,231,255,.055) 48%,transparent 72%);transform:translateX(-110%);animation:heroSweep 9s ease-in-out infinite}
+.hero h1{animation:heroTitleIn 1.1s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span{background-size:220% auto!important;animation:gradientFlow 7s ease-in-out infinite}
+.hero-copy,.hero-copy-wrap{animation:riseIn 1s .15s both}
+.hero-visual{animation:riseIn 1.15s .22s both}
+.orbit,.hero-ring{animation:orbitBreath 11s linear infinite,orbitGlow 4s ease-in-out infinite alternate!important}
+.orbit:before{animation:orbitReverse 17s linear infinite}
+.orbit:after{animation:orbitBreath 13s linear infinite reverse}
+.orbit-dot{animation:orbitDot 9s linear infinite}
+.float-tag,.floating-tag{animation:floatCard 5s ease-in-out infinite}
+.float-tag.tag-b,.floating-tag:nth-of-type(2){animation-delay:-2.5s}
+.btn,.nav-cta{position:relative;overflow:hidden}
+.btn:after,.nav-cta:after{content:"";position:absolute;top:-50%;left:-80%;width:45%;height:200%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff88,transparent);transition:left .65s}
+.btn:hover:after,.nav-cta:hover:after{left:140%}
+.glass,.experience-card,.exp-card,.value,.value-card,.objective,.strategy,.strategy-card,.month,.month-row,.mission-card{position:relative;isolation:isolate;overflow:hidden}
+.glass:before,.experience-card:before,.exp-card:before,.value:before,.value-card:before,.objective:before,.strategy:before,.strategy-card:before,.month:before,.month-row:before,.mission-card:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:linear-gradient(125deg,transparent 15%,rgba(92,231,255,.55),transparent 42%,rgba(226,93,255,.35),transparent 72%);background-size:250% 250%;opacity:.28;animation:borderFlow 8s linear infinite;pointer-events:none}
+.glass:hover,.experience-card:hover,.exp-card:hover,.value:hover,.value-card:hover,.objective:hover,.strategy:hover,.strategy-card:hover,.month:hover,.month-row:hover,.mission-card:hover{box-shadow:0 22px 70px #1e6dff25,0 0 25px #58dcff12,inset 0 0 28px #6c8cff0b!important}
+.gallery img{will-change:transform}
+.gallery figure{transform:translateZ(0);transition:border-color .4s,box-shadow .4s,transform .5s!important}
+.gallery figure:hover{transform:translateY(-7px) scale(1.015)!important;box-shadow:0 25px 55px #0008,0 0 28px #56dfff28!important}
+.gallery figure:after{background:linear-gradient(130deg,transparent 20%,#78eaff2a 50%,transparent 80%);transform:translateX(-120%);transition:transform .8s}
+.gallery figure:hover:after{transform:translateX(120%)}
+.section-index,.kicker,.eyebrow{animation:kickerPulse 4s ease-in-out infinite alternate}
+.marquee-track{will-change:transform}
+.closing h2 span{background-size:220% auto!important;animation:gradientFlow 6s ease-in-out infinite}
+.reveal{will-change:transform,opacity}
+.reveal.visible{animation:revealPop .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes nebulaDrift{0%{background-position:0% 0%,100% 20%,50% 100%}100%{background-position:12% 18%,85% 40%,40% 80%}}
+@keyframes gridBreath{0%,100%{opacity:.1}50%{opacity:.2}}
+@keyframes heroSweep{0%,65%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes heroTitleIn{from{opacity:0;transform:translateY(35px) skewY(3deg);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes orbitBreath{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes orbitReverse{from{transform:rotate(360deg) scaleX(1.3)}to{transform:rotate(0deg) scaleX(1.3)}}
+@keyframes orbitDot{from{transform:rotate(0deg) translateX(215px) rotate(0deg)}to{transform:rotate(360deg) translateX(215px) rotate(-360deg)}}
+@keyframes orbitGlow{from{filter:drop-shadow(0 0 3px #58dfff22)}to{filter:drop-shadow(0 0 17px #58dfff44)}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes borderFlow{0%{background-position:0% 0%}100%{background-position:250% 250%}}
+@keyframes kickerPulse{from{text-shadow:0 0 0 #5ceaff00}to{text-shadow:0 0 14px #5ceaff66}}
+@keyframes revealPop{0%{filter:blur(4px)}100%{filter:blur(0)}}
+@media(max-width:760px){.hero:after{display:none}.float-tag,.floating-tag{animation:none}.orbit,.hero-ring{animation-duration:24s!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="final-light-mode-fix">
+/* Final light-mode contrast correction for the actual page classes */
+html[data-theme="light"] body{color:#10264b!important}
+html[data-theme="light"] .hero h1{color:#10264b!important;text-shadow:none!important}
+html[data-theme="light"] .hero h1 span,
+html[data-theme="light"] .section h2 span,
+html[data-theme="light"] .closing h2 span{background:linear-gradient(100deg,#087eae 0%,#356ce0 52%,#9947b8 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;text-shadow:none!important}
+html[data-theme="light"] .section h2,
+html[data-theme="light"] .closing h2{color:#10264b!important;text-shadow:none!important}
+html[data-theme="light"] .section-kicker,
+html[data-theme="light"] .eyebrow{color:#087eae!important;text-shadow:none!important}
+html[data-theme="light"] .hero-copy,
+html[data-theme="light"] .section-intro,
+html[data-theme="light"] .role span,
+html[data-theme="light"] .statement li,
+html[data-theme="light"] .objective p,
+html[data-theme="light"] .training-block p,
+html[data-theme="light"] .strategy-card p,
+html[data-theme="light"] .partner-band p,
+html[data-theme="light"] .award p,
+html[data-theme="light"] .closing p{color:#4d6382!important}
+html[data-theme="light"] .stat,
+html[data-theme="light"] .experience-card,
+html[data-theme="light"] .statement,
+html[data-theme="light"] .value,
+html[data-theme="light"] .objective,
+html[data-theme="light"] .training-block,
+html[data-theme="light"] .strategy-card,
+html[data-theme="light"] .timeline-half{background:linear-gradient(145deg,#ffffff,#eaf2ff)!important;border-color:rgba(27,76,145,.18)!important;box-shadow:0 15px 45px rgba(34,77,132,.12)!important}
+html[data-theme="light"] .role b,
+html[data-theme="light"] .statement .lead,
+html[data-theme="light"] .value h3,
+html[data-theme="light"] .objective h3,
+html[data-theme="light"] .training-block h3,
+html[data-theme="light"] .strategy-card h3,
+html[data-theme="light"] .timeline-half h3{color:#10264b!important}
+html[data-theme="light"] .stat strong{color:#087eae!important}
+html[data-theme="light"] .stat span{color:#526987!important}
+html[data-theme="light"] .award{background:linear-gradient(145deg,#fff8e9,#edf4ff)!important}
+html[data-theme="light"] .event-chip{color:#23466f!important;background:rgba(44,116,215,.09)!important}
+html[data-theme="light"] .month-row{background:rgba(255,255,255,.86)!important}
+html[data-theme="light"] .month-name{color:#087eae!important}
+html[data-theme="light"] .pill{color:#183c6d!important;background:rgba(255,255,255,.8)!important}
+html[data-theme="light"] .floating-tag{background:rgba(8,30,66,.92)!important;color:#f5f9ff!important;border-color:#83c9ff88!important}
+html[data-theme="light"] .floating-tag b{color:#62efff!important}
+html[data-theme="light"] .nav-links{color:#26466f!important}
+html[data-theme="light"] .nav-links a:hover{color:#087eae!important}
+html[data-theme="light"] .theme-btn,html[data-theme="light"] .menu-btn{color:#183c6d!important;background:rgba(255,255,255,.8)!important}
+html[data-theme="light"] .closing{background:radial-gradient(ellipse at 50% 0,rgba(53,145,255,.14),transparent 58%),linear-gradient(145deg,#dceaff,#f8fbff 80%)!important}
+html[data-theme="light"] .closing .always{color:#087eae!important}
+html[data-theme="light"] footer{color:#657d9d!important}
+html[data-theme="light"] .video-caption{color:#536a8b!important}
+</style>
+
 </head>
-<body><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
+<body><div id="ultra-progress"></div><div id="ultra-flare"></div><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
 <div class="cursor-glow" aria-hidden="true"></div>
 <header class="nav"><div class="container nav-inner">
 <a class="brand" href="#home"><span class="brand-mark">IEEE</span><span>FIRAS FRIGUI<small>IEEE EPS · STUDENT BRANCH</small></span></a>
@@ -380,6 +489,24 @@ const canvas=document.getElementById('neon-particles');if(!canvas)return;const c
 function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;pts=Array.from({length:Math.min(95,Math.floor(w/14))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.35}))}
 function frame(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(112,220,255,.7)';ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(92,150,255,'+((1-d/110)*.16)+')';ctx.stroke()}}}requestAnimationFrame(frame)}
 resize();addEventListener('resize',resize);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+})();
+</script>
+
+<script id="ultra-interactions">
+(()=> {
+ const doc=document.documentElement;
+ const progress=()=>{const max=doc.scrollHeight-innerHeight;doc.style.setProperty('--scroll-progress',(max>0?(scrollY/max*100):0)+'%')};
+ addEventListener('scroll',progress,{passive:true});progress();
+ addEventListener('pointermove',e=>{doc.style.setProperty('--spot-x',e.clientX+'px');doc.style.setProperty('--spot-y',e.clientY+'px')},{passive:true});
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+  document.querySelectorAll('.experience-card,.exp-card,.mission-card,.value-card,.value,.objective,.strategy,.strategy-card,.month,.month-row').forEach(card=>{
+   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${(-y*3.2).toFixed(2)}deg) rotateY(${(x*3.2).toFixed(2)}deg) translateY(-4px)`;card.style.setProperty('--px',(e.clientX-r.left)+'px');card.style.setProperty('--py',(e.clientY-r.top)+'px')});
+   card.addEventListener('pointerleave',()=>{card.style.transform=''});
+  });
+ }
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 })();
 </script>
 </body></html>
