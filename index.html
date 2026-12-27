@@ -333,8 +333,84 @@ html[data-theme="light"] footer{color:#657d9d!important}
 html[data-theme="light"] .video-caption{color:#536a8b!important}
 </style>
 
+
+<style id="ieee-engineering-atmosphere">
+/* IEEE-inspired engineering / circuit-board atmosphere */
+#neon-particles{position:fixed!important;inset:0!important;width:100vw;height:100vh;z-index:0!important;pointer-events:none!important;opacity:.72!important}
+#ultra-flare{z-index:0!important}
+main,footer{position:relative;z-index:1}
+.nav{z-index:50!important}
+body:after{opacity:.11;background-size:84px 84px;mask-image:linear-gradient(to bottom,#000 0%,transparent 92%)}
+body:before{background:radial-gradient(ellipse at 10% 8%,rgba(38,120,255,.25),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(69,226,255,.15),transparent 30%),radial-gradient(ellipse at 52% 100%,rgba(108,76,255,.13),transparent 38%),linear-gradient(145deg,#020918,#082a74 55%,#030b1b);background-size:150% 150%;animation:ieeeAtmosphere 24s ease-in-out infinite alternate}
+.hero{overflow:hidden}
+.hero:before{content:"";position:absolute;inset:10% 0 5%;z-index:-1;pointer-events:none;opacity:.42;background:radial-gradient(ellipse at 78% 48%,transparent 0 28%,rgba(76,208,255,.12) 28.15%,transparent 28.5% 36%,rgba(76,208,255,.09) 36.15%,transparent 36.5% 44%,rgba(76,208,255,.06) 44.15%,transparent 44.5%);animation:signalOrbit 35s linear infinite}
+.hero-grid:after{content:"IEEE · CONNECT · ENGINEER · INSPIRE";position:absolute;left:0;bottom:-45px;font:700 9px 'Space Grotesk';letter-spacing:.32em;color:#85dfff;opacity:.34;white-space:nowrap;pointer-events:none}
+.section{isolation:isolate}
+.section:after{content:"";position:absolute;right:3%;top:15%;width:180px;height:180px;z-index:-1;pointer-events:none;opacity:.15;border:1px solid #58dfff;border-radius:50%;box-shadow:0 0 0 18px #58dfff0b,0 0 0 38px #58dfff08,0 0 50px #58dfff18;mask-image:linear-gradient(135deg,#000,transparent 75%)}
+.brand-mark{position:relative;overflow:hidden}
+.brand-mark:after{content:"";position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,#fff9 50%,transparent 58%);transform:translateX(-100%);animation:ieeeLogoSweep 5.5s ease-in-out infinite}
+html[data-theme="light"] #neon-particles{opacity:.4!important}
+html[data-theme="light"] body:before{background:radial-gradient(ellipse at 10% 8%,rgba(38,120,255,.12),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(69,226,255,.12),transparent 30%),radial-gradient(ellipse at 52% 100%,rgba(108,76,255,.08),transparent 38%),linear-gradient(145deg,#f7fbff,#e7f1ff 55%,#f9fbff)!important}
+html[data-theme="light"] .hero:before{opacity:.28}
+html[data-theme="light"] .hero-grid:after{color:#167da9;opacity:.45}
+@keyframes ieeeAtmosphere{0%{background-position:0% 0%}100%{background-position:100% 80%}}
+@keyframes signalOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ieeeLogoSweep{0%,68%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){body:before,.hero:before,.brand-mark:after{animation:none!important}}
+</style>
+
+
+<style id="ieee-shadow-watermark-style">
+#ieee-shadow-watermark{
+ position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;isolation:isolate;
+ opacity:.075;mix-blend-mode:screen;
+}
+#ieee-shadow-watermark .ieee-shadow-word{
+ position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+ font-family:"Space Grotesk",Arial,sans-serif;font-size:clamp(16rem,43vw,58rem);
+ font-weight:800;letter-spacing:-.105em;line-height:.8;white-space:nowrap;
+ color:transparent;-webkit-text-stroke:2px #70bfff;
+ text-shadow:0 0 55px rgba(44,143,255,.32);
+ animation:ieeeShadowDrift 22s ease-in-out infinite alternate;
+}
+#ieee-shadow-watermark .ieee-shadow-caption{
+ position:absolute;left:50%;top:72%;transform:translateX(-50%);
+ font:700 clamp(.65rem,1.15vw,1rem)/1 "Space Grotesk",sans-serif;
+ letter-spacing:.42em;white-space:nowrap;color:#71dfff;
+ text-shadow:0 0 24px #238fff;
+}
+#ieee-shadow-watermark .ieee-shadow-orbit{
+ position:absolute;width:min(72vw,950px);aspect-ratio:1;border:1px solid rgba(80,190,255,.42);
+ border-radius:50%;transform:rotate(-22deg) scaleY(.35);
+ box-shadow:0 0 45px rgba(45,145,255,.1),inset 0 0 45px rgba(45,145,255,.08);
+ animation:ieeeOrbitFloat 28s linear infinite;
+}
+#ieee-shadow-watermark .orbit-two{
+ width:min(86vw,1150px);transform:rotate(32deg) scaleY(.29);
+ border-color:rgba(163,111,255,.28);animation-duration:38s;animation-direction:reverse;
+}
+@keyframes ieeeShadowDrift{0%{translate:-1.2% -1%;}100%{translate:1.2% 1%;}}
+@keyframes ieeeOrbitFloat{from{rotate:0deg}to{rotate:360deg}}
+/* Keep all page content above the decorative watermark */
+body{position:relative;isolation:isolate}
+body>*:not(#ieee-shadow-watermark){z-index:1}
+#ieee-shadow-watermark{z-index:0}
+html[data-theme="light"] #ieee-shadow-watermark{opacity:.045;mix-blend-mode:multiply}
+html[data-theme="light"] #ieee-shadow-watermark .ieee-shadow-word{-webkit-text-stroke-color:#245a9b;text-shadow:none}
+html[data-theme="light"] #ieee-shadow-watermark .ieee-shadow-caption{color:#176fa9;text-shadow:none}
+html[data-theme="light"] #ieee-shadow-watermark .ieee-shadow-orbit{border-color:rgba(35,105,170,.22);box-shadow:none}
+@media(max-width:700px){
+ #ieee-shadow-watermark .ieee-shadow-word{font-size:clamp(12rem,60vw,28rem)}
+ #ieee-shadow-watermark .ieee-shadow-caption{letter-spacing:.2em;top:67%;font-size:.55rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #ieee-shadow-watermark .ieee-shadow-word,#ieee-shadow-watermark .ieee-shadow-orbit{animation:none}
+}
+</style>
+
 </head>
-<body><div id="ultra-progress"></div><div id="ultra-flare"></div><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
+<body><div id="ieee-shadow-watermark" aria-hidden="true"><span class="ieee-shadow-word">IEEE</span><span class="ieee-shadow-caption">ADVANCING TECHNOLOGY FOR HUMANITY</span><span class="ieee-shadow-orbit"></span><span class="ieee-shadow-orbit orbit-two"></span></div><div id="ultra-progress"></div><div id="ultra-flare"></div><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
 <div class="cursor-glow" aria-hidden="true"></div>
 <header class="nav"><div class="container nav-inner">
 <a class="brand" href="#home"><span class="brand-mark">IEEE</span><span>FIRAS FRIGUI<small>IEEE EPS · STUDENT BRANCH</small></span></a>
@@ -482,13 +558,30 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 if(matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')},{passive:true})}
 </script>
 
-<script>
-(()=>{const root=document.documentElement;
-addEventListener('pointermove',e=>{root.style.setProperty('--cx',e.clientX+'px');root.style.setProperty('--cy',e.clientY+'px')},{passive:true});
-const canvas=document.getElementById('neon-particles');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0,pts=[];
-function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;pts=Array.from({length:Math.min(95,Math.floor(w/14))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.35}))}
-function frame(){ctx.clearRect(0,0,w,h);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(112,220,255,.7)';ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(92,150,255,'+((1-d/110)*.16)+')';ctx.stroke()}}}requestAnimationFrame(frame)}
-resize();addEventListener('resize',resize);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)frame();
+<script id="ieee-circuit-animation">
+(()=>{
+ const canvas=document.getElementById('neon-particles');if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});const root=document.documentElement;
+ let w=0,h=0,dpr=1,raf=0,points=[],traces=[],travelers=[],last=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(24,Math.min(66,Math.floor(w/25)));points=Array.from({length:count},(_,i)=>({x:Math.random()*w,y:Math.random()*h,phase:Math.random()*6.28,r:1+Math.random()*1.5,speed:.15+Math.random()*.3}));
+  traces=[];const edge=Math.max(34,Math.min(78,w*.06));
+  for(let i=0;i<Math.min(20,Math.floor(w/75));i++){let x=Math.random()<.5?Math.random()*edge:w-Math.random()*edge,y=Math.random()*h,dir=Math.random()<.5?1:-1,len=24+Math.random()*90,turn=18+Math.random()*60;traces.push([[x,y],[x+dir*len,y],[x+dir*len,y+turn],[x+dir*(len+turn*.6),y+turn]])}
+  travelers=Array.from({length:Math.max(8,Math.floor(w/130))},()=>({path:traces[Math.floor(Math.random()*Math.max(1,traces.length))],t:Math.random(),speed:.00012+Math.random()*.00022}));
+ }
+ function line(points,color,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ function frame(now){if(now-last<32&&!reduce){raf=requestAnimationFrame(frame);return}last=now;ctx.clearRect(0,0,w,h);const light=root.dataset.theme==='light';const cyan=light?'rgba(22,126,177,':'rgba(91,224,255,';const blue=light?'rgba(58,112,204,':'rgba(87,139,255,';
+  // PCB traces: angular paths, terminal pads and tiny signal pulses
+  traces.forEach((path,i)=>{line(path,cyan+(light?'.16)':'.20)'));const a=path[0],b=path[path.length-1];[a,b].forEach((p,j)=>{ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,Math.PI*2);ctx.fillStyle=cyan+'.65)';ctx.fill();ctx.beginPath();ctx.arc(p[0],p[1],5.5,0,Math.PI*2);ctx.strokeStyle=cyan+'.18)';ctx.stroke()})});
+  travelers.forEach(t=>{if(!t.path||t.path.length<2)return;t.t+=t.speed*32;if(t.t>1){t.t=0;t.path=traces[Math.floor(Math.random()*Math.max(1,traces.length))];if(!t.path)return}let seg=t.t*(t.path.length-1),idx=Math.min(Math.floor(seg),t.path.length-2),f=seg-idx,p=t.path[idx],q=t.path[idx+1],x=p[0]+(q[0]-p[0])*f,y=p[1]+(q[1]-p[1])*f;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fillStyle=cyan+'.95)';ctx.shadowBlur=12;ctx.shadowColor=light?'#1685b8':'#45e2ff';ctx.fill();ctx.shadowBlur=0});
+  // Floating network nodes and links
+  points.forEach((p,i)=>{p.phase+=.008*p.speed;let x=p.x+Math.sin(p.phase)*5,y=p.y+Math.cos(p.phase*.8)*5;for(let j=i+1;j<points.length;j++){let q=points[j],d=Math.hypot(x-q.x,y-q.y);if(d<125){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=blue+(1-d/125)*(light?'.13)':'.17)';ctx.lineWidth=.7;ctx.stroke()}}ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fillStyle=cyan+'.68)';ctx.shadowBlur=9;ctx.shadowColor=light?'#218dbd':'#45e2ff';ctx.fill();ctx.shadowBlur=0});
+  // Subtle technical labels on wide screens
+  if(w>850){ctx.font='700 9px Space Grotesk, sans-serif';ctx.letterSpacing='2px';ctx.fillStyle=light?'rgba(24,92,145,.22)':'rgba(130,210,255,.22)';[['IEEE',w*.055,h*.34],['EPS STUDENT BRANCH',w*.79,h*.38],['ENGINEERING · INNOVATION',w*.07,h*.84],['CONNECTING MINDS',w*.82,h*.78]].forEach(a=>ctx.fillText(a[0],a[1],a[2]))}
+  if(!reduce)raf=requestAnimationFrame(frame);
+ }
+ resize();addEventListener('resize',resize,{passive:true});if(reduce){frame(0)}else{raf=requestAnimationFrame(frame)}
 })();
 </script>
 
