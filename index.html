@@ -461,8 +461,86 @@ html[data-theme="light"] .membership-logo-card img{background:#fff;box-shadow:0 
 @media(max-width:640px){.membership-logo-card{min-height:96px;padding:14px!important;gap:13px}.membership-logo-card img,.membership-logo-card.text-only:before{width:88px!important;height:62px!important;max-width:88px!important;flex-basis:88px}.membership-logo-card span{font-size:12px!important}}
 </style>
 
+
+<style id="light-mode-section-contrast-refinement">
+/* Light mode refinements for Strategy, Development and partner sections */
+html[data-theme="light"] .partner-band{
+ background:linear-gradient(120deg,#ffffff 0%,#e8f3ff 58%,#f4edff 100%)!important;
+ border:1px solid rgba(35,105,180,.22)!important;
+ box-shadow:0 18px 42px rgba(35,78,132,.12)!important;
+}
+html[data-theme="light"] .partner-band h3{color:#102b52!important;text-shadow:none!important}
+html[data-theme="light"] .partner-band p{color:#526987!important}
+html[data-theme="light"] .partner-mark{color:#087eae!important;text-shadow:none!important}
+
+html[data-theme="light"] .quote{
+ background:linear-gradient(120deg,#ffffff 0%,#eaf3ff 62%,#f2edff 100%)!important;
+ border:1px solid rgba(36,112,185,.2)!important;
+ border-left:4px solid #16a9ce!important;
+ border-radius:0 18px 18px 0!important;
+ box-shadow:0 18px 42px rgba(35,78,132,.11)!important;
+}
+html[data-theme="light"] .quote p{color:#142e55!important;text-shadow:none!important}
+html[data-theme="light"] .quote small{color:#087eae!important;text-shadow:none!important}
+
+html[data-theme="light"] .training{
+ background:linear-gradient(135deg,#ffffff,#eaf2ff)!important;
+ border:1px solid rgba(35,105,180,.18)!important;
+ border-radius:26px!important;
+ padding:12px!important;
+ box-shadow:0 20px 48px rgba(35,78,132,.13)!important;
+}
+html[data-theme="light"] .training-art{
+ background:#e8f1ff!important;
+ border:1px solid rgba(42,113,190,.2)!important;
+ box-shadow:0 12px 30px rgba(25,66,120,.15)!important;
+}
+html[data-theme="light"] .training-block{
+ background:linear-gradient(135deg,#fff,#f0f6ff)!important;
+ border:1px solid rgba(38,105,177,.17)!important;
+ box-shadow:0 8px 22px rgba(35,78,132,.08)!important;
+}
+html[data-theme="light"] .training-block h3{color:#142e55!important}
+html[data-theme="light"] .training-block p{color:#526987!important}
+
+html[data-theme="light"] .strategy-card{
+ background:linear-gradient(145deg,#ffffff 0%,#edf5ff 70%,#f4efff 100%)!important;
+ border:1px solid rgba(35,105,180,.19)!important;
+ box-shadow:0 14px 34px rgba(35,78,132,.10)!important;
+}
+html[data-theme="light"] .strategy-card h3{color:#142e55!important;text-shadow:none!important}
+html[data-theme="light"] .strategy-card .num{color:#087eae!important}
+html[data-theme="light"] .section-head h2{color:#142e55!important}
+html[data-theme="light"] .section-head h2 span{color:transparent!important;background:linear-gradient(100deg,#087eae,#356ce0,#9b45b7)!important;background-clip:text!important;-webkit-background-clip:text!important}
+
+html[data-theme="light"] .nav{
+ background:rgba(247,250,255,.94)!important;
+ border-bottom:1px solid rgba(35,105,180,.15)!important;
+ box-shadow:0 8px 28px rgba(35,78,132,.10)!important;
+ backdrop-filter:blur(18px)!important;
+}
+html[data-theme="light"] .nav-brand,
+html[data-theme="light"] .nav-brand strong,
+html[data-theme="light"] .nav-links a{color:#18365f!important}
+html[data-theme="light"] .nav-links a:hover{color:#087eae!important}
+html[data-theme="light"] .theme-toggle,
+html[data-theme="light"] #theme-toggle{
+ color:#18365f!important;background:#fff!important;border:1px solid rgba(35,105,180,.2)!important;
+ box-shadow:0 4px 14px rgba(35,78,132,.08)!important;
+}
+html[data-theme="light"] .training,
+html[data-theme="light"] .partner-band,
+html[data-theme="light"] .quote,
+html[data-theme="light"] .strategy-card{color:#142e55!important}
+@media(max-width:760px){
+ html[data-theme="light"] .training{padding:9px!important}
+ html[data-theme="light"] .partner-band{align-items:flex-start!important;flex-direction:column!important}
+}
+</style>
+
 </head>
-<body><div id="ieee-shadow-watermark" aria-hidden="true"><span class="ieee-shadow-word">IEEE</span><span class="ieee-shadow-caption">ADVANCING TECHNOLOGY FOR HUMANITY</span><span class="ieee-shadow-orbit"></span><span class="ieee-shadow-orbit orbit-two"></span></div><div id="ultra-progress"></div><div id="ultra-flare"></div><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
+<body>
+<div id="ieee-shadow-watermark" aria-hidden="true"><span class="ieee-shadow-word">IEEE</span><span class="ieee-shadow-caption">ADVANCING TECHNOLOGY FOR HUMANITY</span><span class="ieee-shadow-orbit"></span><span class="ieee-shadow-orbit orbit-two"></span></div><div id="ultra-progress"></div><div id="ultra-flare"></div><canvas id="neon-particles"></canvas><div class="neon-cursor"></div>
 <div class="cursor-glow" aria-hidden="true"></div>
 <header class="nav"><div class="container nav-inner">
 <a class="brand" href="#home"><span class="brand-mark">IEEE</span><span>FIRAS FRIGUI<small>IEEE EPS · STUDENT BRANCH</small></span></a>
@@ -639,8 +717,8 @@ html[data-theme="light"] .membership-logo-card img{background:#fff;box-shadow:0 
 <div class="section-kicker">The vision</div>
 <h2>One Vision.<span>One Family.</span></h2>
 <p>My vision was not a simple writing on a wall,it turned into reality and greatness!</p>
-<div class="always">WE Came, WE Saw, WE Conquered..!</div><div class="always">aLWAYS be ieee!</div>
-<p>Your attention and your questions are appreciated!</p>
+<div class="always">WE Came, WE Saw, WE Conquered..!</div><div class="always">Always Be IEEE!</div>
+
 <div style="margin-top:28px;font:700 12px 'Space Grotesk';letter-spacing:.22em;color:var(--cyan)">THANK YOU ALL</div>
 </div></div></section>
 </main>
@@ -701,4 +779,5 @@ if(matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove'
  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 })();
 </script>
+
 </body></html>
